@@ -59,6 +59,7 @@
 		<PackageReference Include="FSharp.Core" Version="10.1.404" />
 		<PackageReference Include="HarmonyX" Version="2.16.1" />
 
+		<PackageReference Include="SharpCompress" Version="0.50.4" />
 		<PackageReference Include="Tomlyn" Version="2.11.1" />
 		<PackageReference Include="YamlDotNet" Version="18.1.0" />
 

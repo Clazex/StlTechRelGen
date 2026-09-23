@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
-using System.IO.Compression;
 
 using CWTools.Games;
 using CWTools.Validation;
 
 using Microsoft.FSharp.Collections;
+
+using SharpCompress.Archives;
+using SharpCompress.Readers;
 
 using StlTechRelGen.Model;
 
@@ -63,16 +65,21 @@ internal sealed class GameData {
 				return WorkspaceDirectoryInput.NewWD(
 					new WorkspaceDirectory(path, i.name)
 				);
-			} else if (File.Exists(path) && Path.GetExtension(path) == ".zip") {
+			} else if (File.Exists(path)) {
 				string root = path.Replace('\\', '/');
-				using ZipArchive archive = ZipFile.OpenRead(path);
+				using IArchive archive = ArchiveFactory.OpenArchive(
+					path,
+					ReaderOptions.ForFilePath.WithExtensionHint(Path.GetExtension(path))
+				);
+
 				return WorkspaceDirectoryInput.NewZD(new(
 					path,
 					Path.GetFileName(path),
 					archive.Entries
+						.Where(i => !i.IsDirectory)
 						.Select(i => Tuple.Create(
-							$"{root}/{i.FullName}",
-							i.Open().ReadToString()
+							$"{root}/{i.Key}",
+							i.OpenEntryStream().ReadToString()
 						))
 						.ToFSharpList()
 				));
