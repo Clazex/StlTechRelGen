@@ -11,7 +11,13 @@ public static class Program {
 	public static async Task Main(string[] args) {
 		try {
 			Initialize();
+
 			Config config = ResolveConfig(args);
+			if (!AnsiConsole.Profile.Capabilities.Interactive) {
+				Console.WriteLine("Non-interactive console, using yesmen mode");
+				config.Yesmen = true;
+			}
+
 			await Execute(config);
 		} catch (Exception e) {
 			AnsiConsole.WriteException(e);
