@@ -16,8 +16,11 @@ using static CWTools.Games.Files;
 namespace StlTechRelGen;
 
 internal sealed class GameData {
-	// Read only these 3 common/ subdirectories; everything else is excluded
-	// by ignoreGlobs below. This avoids CWTools parsing irrelevant files.
+	// Read only these 3 common/ subdirectories; every other subdir of the
+	// vanilla common/ tree is excluded by ignoreGlobs below. Mod roots are
+	// intentionally never filtered: vanilla is the bulk of the file count,
+	// and anchoring the globs to GamePath is what keeps them from also
+	// matching mod roots (see the ignoreGlobs construction for details).
 	private static readonly IReadOnlyCollection<string> includedCommonSubdirs = [
 		"governments", // auth_suffix is used in localizations
 		"scripted_variables", // may be used everywhere
@@ -69,7 +72,7 @@ internal sealed class GameData {
 				string root = path.Replace('\\', '/');
 				using IArchive archive = ArchiveFactory.OpenArchive(
 					path,
-					ReaderOptions.ForFilePath.WithExtensionHint(Path.GetExtension(path))
+					ReaderOptions.ForFilePath.WithExtensionHint(Path.GetExtension(path).TrimStart('.'))
 				);
 
 				return WorkspaceDirectoryInput.NewZD(new(
@@ -94,7 +97,7 @@ internal sealed class GameData {
 			.Prepend(WorkspaceDirectoryInput.NewWD(GameDir))
 			.ToFSharpList();
 
-		// Exclude subdirs of common
+		// Exclude subdirs of the vanilla common/ tree
 		FSharpList<string> ignoreGlobs = Directory
 			.EnumerateDirectories(
 				commonDir, "*", SearchOption.TopDirectoryOnly
@@ -106,13 +109,22 @@ internal sealed class GameData {
 					i, j, StringComparison.OrdinalIgnoreCase
 				)
 			))
-			.Select(i => $"common/{i}/")
+			.Select(i => Path.Combine("common", i))
 			// Along with other hardcoded dirs that will be read by CWTools
-			// https://github.com/cwtools/cwtools/blob/b377453dee803f9258be92cfc49896d09039702d/CWTools/Common/STLConstants.fs#L156-L170
+			// https://github.com/cwtools/cwtools/blob/0.5.0-alpha/CWTools/Common/STLConstants.fs#L156-L170
 			.Concat([
-				"events/", "flags/", "fonts/", "gfx/", "interface/",
-				"map/", "music/", "prescripted_countries/", "sound/",
+				"events", "flags", "fonts", "gfx", "interface",
+				"map", "music", "prescripted_countries", "sound",
 			])
+			// CWTools matches ignoreGlobs against absolute file paths,
+			// case-sensitively (FileManager.fs: Glob.Parse/IsMatch), so the
+			// patterns are anchored to GamePath. This is also what makes them
+			// vanilla-only: a root-relative pattern like "**/events/**" would
+			// also match every file of a mod whose root folder is named
+			// "events".
+			.Select(i => Path.Combine(config.Game.GamePath, i))
+			.Select(Path.GetFullPath)
+			.Select(i => $"{i}{Path.DirectorySeparatorChar}**")
 			.ToFSharpList();
 
 		CWToolsHooks.Init();
