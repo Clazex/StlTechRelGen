@@ -80,7 +80,6 @@ internal sealed class Lang {
 		public required CompositeFormat L10nEntryNotFound { get; init; }
 		public required CompositeFormat L10nEntryAndSwapNotFound { get; init; }
 		public required CompositeFormat TechUnknownPrereq { get; init; }
-		public required CompositeFormat TechUnnamedSwap { get; init; }
 		public required CompositeFormat L10nCycleReference { get; init; }
 	}
 

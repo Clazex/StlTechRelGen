@@ -58,8 +58,6 @@ l10n_entry_not_found = "未找到科技 {0} 的本地化条目"
 l10n_entry_and_swap_not_found = "未找到科技 {0} 与其替换科技 {1} 的本地化条目"
 # {0} = tech key, {1} = unknown prereq key
 tech_unknown_prereq = "科技 {0} 有未知的前置科技：{1}"
-# {0} = tech key
-tech_unnamed_swap = "科技 {0} 有未命名的替换科技，已跳过"
 # {0} = loc key with circular reference
 l10n_cycle_reference = "本地化键 \"{0}\" 中存在循环引用，已跳过解析以避免无限循环"
 
