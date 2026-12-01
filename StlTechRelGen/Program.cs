@@ -43,17 +43,17 @@ public static class Program {
 		// Spectre.Console.Cli normally runs a command to completion inside
 		// app.Run(). We hijack Execute() to capture parsed arguments into
 		// a static property, then return control to the caller.
-		// If Arguments is null, a built-in option (-h/-v) ran instead;
-		// for those options we call Environment.Exit and never return.
+		// If Arguments is null, a built-in option (-h/-v) or a parsing error
+		// ran instead; propagate its exit code and never return.
 		CommandApp<CliArgs> app = new();
 		app.Configure(config =>
 			config.UseAssemblyInformationalVersion()
 		);
-		app.Run(args);
+		int exitCode = app.Run(args);
 
 		if (CliArgs.Arguments is not CliArgs.Settings arguments) {
-			// Main command was not invoked, e.g. -h or -v was used
-			Environment.Exit(0);
+			// Main command was not invoked, e.g. -h, -v or invalid arguments
+			Environment.Exit(exitCode);
 			throw new UnreachableException();
 		} else {
 			return arguments.ToConfig();

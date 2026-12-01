@@ -53,7 +53,7 @@ internal sealed class CliArgs : Command<CliArgs.Settings> {
 	internal static Settings? Arguments { get; private set; }
 
 	// We only utilize argument parsing feature here
-	protected override int Execute(
+	public override int Execute(
 		CommandContext ctx,
 		Settings arguments,
 		CancellationToken ct
