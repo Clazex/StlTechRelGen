@@ -61,7 +61,7 @@
 
 		<PackageReference Include="SharpCompress" Version="0.50.12" />
 		<PackageReference Include="Tomlyn" Version="2.11.1" />
-		<PackageReference Include="YamlDotNet" Version="18.1.0" />
+		<PackageReference Include="YamlDotNet" Version="18.1.1" />
 
 		<PackageReference Include="GameFinder" Version="4.9.0" />
 
