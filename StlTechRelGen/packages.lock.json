@@ -99,9 +99,9 @@
       },
       "SourceGear.sqlite3": {
         "type": "Direct",
-        "requested": "[3.53.4, )",
-        "resolved": "3.53.4",
-        "contentHash": "aXPX39R0Vgivhi95Z82TRenG56bSOs+Hnt8h1GV0nmfuRaANObd3LC44eoZwszmQqALjaV3ZnBQRej8m5E0L4Q=="
+        "requested": "[3.55.0, )",
+        "resolved": "3.55.0",
+        "contentHash": "IAW6MixhmskC1GHkyFkZ5Glbm5cLyJMMjOJ0CbWYVKIdpQtcq1Pr/gxM6RgFjPy5ISF1zBRAWBYKOJH9rY4oyA=="
       },
       "Spectre.Console": {
         "type": "Direct",
@@ -138,9 +138,9 @@
       },
       "YamlDotNet": {
         "type": "Direct",
-        "requested": "[18.1.0, )",
-        "resolved": "18.1.0",
-        "contentHash": "5K+9KFg2TdTl7VXv88Qzi/0lqK6JFoNP3lRuImPYGRV7K/QYklDyTrj4+A+KAki1JsQi6qKY+hDyY7d6WRqjrw=="
+        "requested": "[18.1.1, )",
+        "resolved": "18.1.1",
+        "contentHash": "K/mJp2XLo+4WXQqCIQmY1wBg5rUOq/sNcVUqF5jukMswYKVVzOPMVMDTBfTCOvyLIk9CXSVemJBaIMu2aDHQIg=="
       },
       "DotNet.Glob": {
         "type": "Transitive",
@@ -684,9 +684,9 @@
     "net10.0/linux-x64": {
       "SourceGear.sqlite3": {
         "type": "Direct",
-        "requested": "[3.53.4, )",
-        "resolved": "3.53.4",
-        "contentHash": "aXPX39R0Vgivhi95Z82TRenG56bSOs+Hnt8h1GV0nmfuRaANObd3LC44eoZwszmQqALjaV3ZnBQRej8m5E0L4Q=="
+        "requested": "[3.55.0, )",
+        "resolved": "3.55.0",
+        "contentHash": "IAW6MixhmskC1GHkyFkZ5Glbm5cLyJMMjOJ0CbWYVKIdpQtcq1Pr/gxM6RgFjPy5ISF1zBRAWBYKOJH9rY4oyA=="
       },
       "System.Management": {
         "type": "Transitive",
@@ -700,9 +700,9 @@
     "net10.0/osx-arm64": {
       "SourceGear.sqlite3": {
         "type": "Direct",
-        "requested": "[3.53.4, )",
-        "resolved": "3.53.4",
-        "contentHash": "aXPX39R0Vgivhi95Z82TRenG56bSOs+Hnt8h1GV0nmfuRaANObd3LC44eoZwszmQqALjaV3ZnBQRej8m5E0L4Q=="
+        "requested": "[3.55.0, )",
+        "resolved": "3.55.0",
+        "contentHash": "IAW6MixhmskC1GHkyFkZ5Glbm5cLyJMMjOJ0CbWYVKIdpQtcq1Pr/gxM6RgFjPy5ISF1zBRAWBYKOJH9rY4oyA=="
       },
       "System.Management": {
         "type": "Transitive",
@@ -716,9 +716,9 @@
     "net10.0/win-x64": {
       "SourceGear.sqlite3": {
         "type": "Direct",
-        "requested": "[3.53.4, )",
-        "resolved": "3.53.4",
-        "contentHash": "aXPX39R0Vgivhi95Z82TRenG56bSOs+Hnt8h1GV0nmfuRaANObd3LC44eoZwszmQqALjaV3ZnBQRej8m5E0L4Q=="
+        "requested": "[3.55.0, )",
+        "resolved": "3.55.0",
+        "contentHash": "IAW6MixhmskC1GHkyFkZ5Glbm5cLyJMMjOJ0CbWYVKIdpQtcq1Pr/gxM6RgFjPy5ISF1zBRAWBYKOJH9rY4oyA=="
       },
       "System.Management": {
         "type": "Transitive",
