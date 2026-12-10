@@ -56,17 +56,17 @@
 
 	<ItemGroup>
 		<PackageReference Include="CWTools" Version="0.5.0-alpha" />
-		<PackageReference Include="FSharp.Core" Version="10.1.404" />
+		<PackageReference Include="FSharp.Core" Version="10.1.405" />
 		<PackageReference Include="HarmonyX" Version="2.16.1" />
 
 		<PackageReference Include="SharpCompress" Version="0.50.12" />
-		<PackageReference Include="Tomlyn" Version="2.11.1" />
-		<PackageReference Include="YamlDotNet" Version="18.1.0" />
+		<PackageReference Include="Tomlyn" Version="2.11.2" />
+		<PackageReference Include="YamlDotNet" Version="18.1.1" />
 
 		<PackageReference Include="GameFinder" Version="4.9.0" />
 
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.15" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
@@ -76,12 +76,12 @@
 			SQLitePCLRaw.lib.e_sqlite3 package (CVE-2025-6965) used by
 			Microsoft.EntityFrameworkCore.Sqlite
 		-->
-		<PackageReference Include="SourceGear.sqlite3" Version="3.53.4" />
+		<PackageReference Include="SourceGear.sqlite3" Version="3.55.0" />
 
 		<PackageReference Include="Spectre.Console" Version="0.57.2" />
 		<PackageReference Include="Spectre.Console.Cli" Version="0.57.2" />
 
-		<PackageReference Include="Microsoft.NET.ILLink.Tasks" Version="10.0.15" />
+		<PackageReference Include="Microsoft.NET.ILLink.Tasks" Version="10.0.16" />
 	</ItemGroup>
 
 	<ItemGroup>
